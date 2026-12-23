@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTINEL-X | Adaptive Zero Trust Security</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="auth-screen">
+    <div class="auth-card">
+        <h1>SENTINEL<span>-X</span></h1>
+        <p class="subtitle">ADAPTIVE ZERO TRUST SECURITY</p>
+        <div class="auth-icon">🛡️</div>
+        <h2>Secure Login</h2>
+        <p>Verify your identity to access the secure network.</p>
+
+        <label for="loginUsername">USERNAME</label>
+        <input id="loginUsername" type="text" placeholder="Enter your username">
+
+        <label for="loginPassword">PASSWORD</label>
+        <div class="password-field">
+            <input id="loginPassword" type="password" placeholder="Enter your password">
+            <button type="button" class="password-toggle"
+                onclick="togglePasswordVisibility('loginPassword', this)">👁</button>
+        </div>
+
+        <button type="button" onclick="startLogin()">CONTINUE</button>
+        <p id="loginMessage"></p>
+
+        <p>New to SENTINEL-X?</p>
+        <button type="button" class="secondary-auth-button"
+            onclick="showScreen('registerScreen'); loadRegistrationQuestions();">
+            CREATE ACCOUNT
+        </button>
+
+        <small>Identity verification prototype</small>
+    </div>
+</div>
+
+<!-- REGISTRATION SCREEN -->
+<div id="registerScreen" class="auth-screen" hidden>
+    <div class="auth-card">
+        <h1>SENTINEL<span>-X</span></h1>
+        <p class="subtitle">NEW USER REGISTRATION</p>
+        <div class="auth-icon">🔐</div>
+        <h2>Create Account</h2>
+        <p>Register your credentials and security questions.</p>
+
+        <label for="registerUsername">USERNAME</label>
+        <input id="registerUsername" type="text" placeholder="Create a username">
+
+        <label for="registerPassword">PASSWORD</label>
+        <div class="password-field">
+            <input id="registerPassword" type="password" placeholder="Minimum 8 characters">
+            <button type="button" class="password-toggle"
+                onclick="togglePasswordVisibility('registerPassword', this)">👁</button>
+        </div>
+
+        <label for="registerConfirmPassword">CONFIRM PASSWORD</label>
+        <div class="password-field">
+            <input id="registerConfirmPassword" type="password" placeholder="Re-enter password">
+            <button type="button" class="password-toggle"
+                onclick="togglePasswordVisibility('registerConfirmPassword', this)">👁</button>
+        </div>
+
+        <div class="registration-questions">
+            <h3>Security Questions</h3>
+            <p>Select exactly TWO questions and enter your answers.</p>
+            <div id="registrationQuestionsContainer">
+                <p>Loading questions...</p>
+            </div>
+        </div>
+
+        <button type="button" onclick="registerAccount()">CREATE ACCOUNT</button>
+        <p id="registerMessage"></p>
+
+        <button type="button" class="secondary-auth-button"
+            onclick="showScreen('loginScreen')">BACK TO LOGIN</button>
+    </div>
+</div>
+
+<!-- SECURITY QUESTIONS SCREEN -->
+<div id="questionsScreen" class="auth-screen" hidden>
+    <div class="auth-card">
+        <h1>SENTINEL<span>-X</span></h1>
+        <p class="subtitle">IDENTITY VERIFICATION</p>
+        <div class="auth-icon">🔐</div>
+        <h2>Security Questions</h2>
+        <p>Select TWO questions and answer them to verify your identity.</p>
+
+        <div id="securityQuestionsContainer">
+            <p>Loading security questions...</p>
+        </div>
+
+        <button type="button" onclick="verifySecurityQuestions()">
+            VERIFY IDENTITY
+        </button>
+        <p id="questionsMessage"></p>
+    </div>
+</div>
+
+<!-- VOICE VERIFICATION SCREEN -->
+<div id="voiceScreen" class="auth-screen" hidden>
+    <div class="auth-card">
+        <h1>SENTINEL<span>-X</span></h1>
+        <p class="subtitle">VOICE CHALLENGE VERIFICATION</p>
+        <div class="auth-icon">🎙️</div>
+        <h2>Voice Verification</h2>
+        <p>Read the challenge phrase displayed below.</p>
+
+        <div class="voice-challenge">
+            <p>YOUR SECURITY PHRASE</p>
+            <h3 id="voicePhrase">Generating challenge...</h3>
+        </div>
+
+        <label for="spokenPhrase">ENTER SPOKEN PHRASE</label>
+        <input id="spokenPhrase" type="text" placeholder="Type the phrase you spoke">
+
+        <button type="button" onclick="verifyVoice()">
+            VERIFY VOICE CHALLENGE
+        </button>
+        <p id="voiceMessage"></p>
+        <small>Prototype: verifies phrase text, not biometric voice identity.</small>
+    </div>
+</div>
+
+<!-- ACCESS DECISION SCREEN -->
+<div id="accessScreen" class="auth-screen" hidden>
+    <div class="auth-card">
+        <h1>SENTINEL<span>-X</span></h1>
+        <p class="subtitle">ADAPTIVE ACCESS CONTROL</p>
+        <div class="auth-icon">🔍</div>
+        <h2>Access Decision</h2>
+
+        <h2 id="accessStatus">WAITING</h2>
+        <p id="accessReason">Evaluating security conditions...</p>
+        <p id="accessRisk">Risk Score: --</p>
+
+        <button type="button" onclick="openDashboard()">
+            CONTINUE TO DASHBOARD
+        </button>
+    </div>
+</div>
+
+<!-- MAIN SECURITY DASHBOARD -->
+<div id="appShell" style="display:none;">
+
+<div class="sidebar">
+    <h2>SENTINEL<span>-X</span></h2>
+    <p class="subtitle">ZERO TRUST SECURITY</p>
+
+    <nav>
+        <a class="active" href="#">Overview</a>
+        <a href="#liveNetwork">Live Network</a>
+        <a href="#devices">Devices</a>
+        <a href="#identitySecurity">Identity Security</a>
+        <a href="#aaceEngine">AACE Engine</a>
+        <a href="#threatMemory">Threat Memory</a>
+        <a href="#auditLogs">Audit Logs</a>
+    </nav>
+
+    <div class="system-status">
+        <span></span> SYSTEM ONLINE
+    </div>
+</div>
+
+<main>
+    <header>
+        <div>
+            <p class="eyebrow">SECURITY OPERATIONS CENTER</p>
+            <h1>Security Overview</h1>
+            <p class="description">Adaptive Zero Trust Monitoring Platform</p>
+        </div>
+        <div class="admin" id="dashboardUser">ADMINISTRATOR</div>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <p>REAL-TIME PROTECTION</p>
+            <h2>Welcome to SENTINEL-X</h2>
+            <p>Continuous identity, device and network trust monitoring.</p>
+        </div>
+        <div class="shield">🛡️</div>
+    </section>
+
+    <section class="stats">
+        <div class="card">
+            <p>TOTAL EVENTS</p>
+            <h2 id="totalEvents">0</h2>
+            <small>Security events received</small>
+        </div>
+        <div class="card">
+            <p>ACTIVE CONNECTIONS*</p>
+            <h2 id="activeConnections">0</h2>
+            <small>Allowed events (demo count)</small>
+        </div>
+        <div class="card">
+            <p>SECURITY ALERTS</p>
+            <h2 id="alerts">0</h2>
+            <small>Events with elevated risk</small>
+        </div>
+        <div class="card danger">
+            <p>BLOCK DECISIONS</p>
+            <h2 id="blocked">0</h2>
+            <small>Simulated block decisions</small>
+        </div>
+    </section>
+
+    <section class="panel" id="liveNetwork">
+        <div class="panel-heading">
+            <h2>Live Security Events</h2>
+            <span class="live">● LIVE API DATA</span>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>USER</th>
+                        <th>DEVICE</th>
+                        <th>OS</th>
+                        <th>RISK SCORE</th>
+                        <th>ACCESS</th>
+                        <th>VERIFICATION</th>
+                        <th>ACCESS REASON</th>
+                        <th>TIME</th>
+                    </tr>
+                </thead>
+                <tbody id="eventTable">
+                    <tr>
+                        <td colspan="8">Waiting for security events...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- THREAT MEMORY -->
+    <section class="panel" id="threatMemory">
+        <div class="panel-heading">
+            <h2>Threat Memory & Insights</h2>
+            <span class="live">● HISTORICAL ANALYSIS</span>
+        </div>
+
+        <p>Analyze previous security events and identify repeated suspicious activity.</p>
+
+        <div class="threat-search">
+            <label for="threatUsername">ENTER USERNAME</label>
+            <input type="text" id="threatUsername" placeholder="Example: employee03">
+            <button type="button" id="analyzeThreatBtn" onclick="loadThreatInsights()">
+                ANALYZE THREATS
+            </button>
+        </div>
+
+        <p id="threatMessage">Enter a username to view threat insights.</p>
+
+        <div class="stats">
+            <div class="card">
+                <p>TOTAL USER EVENTS</p>
+                <h2 id="threatTotalEvents">--</h2>
+            </div>
+            <div class="card">
+                <p>SUSPICIOUS EVENTS</p>
+                <h2 id="suspiciousEvents">--</h2>
+            </div>
+            <div class="card">
+                <p>REPEATED THREAT</p>
+                <h2 id="repeatedThreat">--</h2>
+            </div>
+            <div class="card">
+                <p>LATEST RISK SCORE</p>
+                <h2 id="latestRiskScore">--</h2>
+            </div>
+        </div>
+
+        <div class="threat-details">
+            <p><strong>RISK TREND:</strong> <span id="riskTrend">--</span></p>
+            <p><strong>REPEATED DEVICES:</strong> <span id="repeatedDevices">--</span></p>
+            <p><strong>ANALYSIS:</strong> <span id="threatAnalysis">--</span></p>
+        </div>
+    </section>
+
+    <footer>
+        SENTINEL-X © 2026 | Adaptive Zero Trust Security
+    </footer>
+</main>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
